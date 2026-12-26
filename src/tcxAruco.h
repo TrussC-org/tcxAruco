@@ -510,7 +510,7 @@ private:
     // =========================================================================
 
     void loadCameraParameters(const std::string& filename) {
-        std::string fullPath = tc::getDataPath(filename);
+        std::string fullPath = tc::pathToUtf8(tc::getDataPath(filename));
         cv::FileStorage fs(fullPath, cv::FileStorage::READ);
 
         if (!fs.isOpened()) {

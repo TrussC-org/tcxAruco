@@ -9,10 +9,7 @@ void tcApp::setup() {
 void tcApp::update() {
     grabber.update();
     if (grabber.isFrameNew()) {
-        auto* pixels = grabber.getPixels();
-        if (pixels) {
-            aruco.detectMarkers(pixels, grabber.getWidth(), grabber.getHeight(), 4);
-        }
+        aruco.detectMarkers(grabber.getPixels());
     }
     numDetected = aruco.getNumMarkers();
 }
