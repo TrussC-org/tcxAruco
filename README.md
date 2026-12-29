@@ -136,6 +136,16 @@ You can generate this file using OpenCV's camera calibration tools or the `calib
 
 See `example-detect/` for a complete working example with webcam input.
 
+## Web (Emscripten)
+
+tcxAruco builds for Web (WebGPU) together with tcxOpenCV.
+
+- Marker detection and board detection work. Detection runs on the main thread, so a large frame blocks that frame. Keep the camera size modest (640x480 is fine).
+- `std::thread` cannot start in TrussC Web builds, so `isThreaded()` is `false` by default. `setThreaded(true)` logs an error and stays unthreaded.
+- The first Web build compiles OpenCV and takes about 5 minutes. Later builds reuse the compiled OpenCV.
+- It adds about 1 MB to the gzip size of the `.wasm` (`example-detect`: 1.8 MB gzip in total).
+- Camera input comes from `VideoGrabber` (getUserMedia). Put `calibration.yml` in `bin/data/` as on desktop.
+
 ## License
 
 MIT

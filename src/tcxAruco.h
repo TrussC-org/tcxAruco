@@ -111,6 +111,10 @@ public:
 
     // Threading (must call before setup)
     void setThreaded(bool threaded) {
+        if (threaded && !kThreadSupported) {
+            tc::logError("tcxAruco") << "threaded detection is not supported on Web builds, staying unthreaded";
+            return;
+        }
         if (!cameraMatrix_.empty()) {
             tc::logWarning("tcxAruco") << "setThreaded() must be called before setup()";
             return;
@@ -763,9 +767,17 @@ private:
     cv::Mat distCoeffs_;
     cv::Size imageSize_;
 
+    // std::thread cannot start in TrussC Web builds, so detection stays on the
+    // main thread there. Threaded detection is the default everywhere else.
+#ifdef __EMSCRIPTEN__
+    static constexpr bool kThreadSupported = false;
+#else
+    static constexpr bool kThreadSupported = true;
+#endif
+
     // Settings
     float markerSize_;
-    bool threaded_ = true;
+    bool threaded_ = kThreadSupported;
 
     // Detection results (main thread)
     std::vector<int> markerIds_;
